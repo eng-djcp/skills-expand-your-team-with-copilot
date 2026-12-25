@@ -5,6 +5,7 @@
   --primary-light: #534bae;
   --primary-dark: #000051;
   --primary-text: #ffffff;
+  --heading-color: var(--primary);
 
   /* Secondary colors */
   --secondary: #ff6f00;
@@ -30,6 +31,29 @@
   --error-light: #ffebee;
   --info: #0c5460;
   --info-light: #d1ecf1;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --heading-color: #b8bfff;
+  --background: #12151d;
+  --surface: #202531;
+  --text-primary: #f0f1f5;
+  --text-secondary: #c1c6d2;
+  --border: #495264;
+  --border-light: #353d4c;
+  --border-focus: #7d89a0;
+  --success: #81c784;
+  --warning: #ffb74d;
+  --error: #ef9a9a;
+}
+
+:root[data-theme="dark"] .category-filter.active,
+:root[data-theme="dark"] .day-filter.active,
+:root[data-theme="dark"] .time-filter.active {
+  background-color: var(--heading-color);
+  border-color: var(--heading-color);
+  color: var(--background);
 }
 
 * {
@@ -91,7 +115,7 @@ section h3 {
   margin-bottom: 15px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
-  color: var(--primary);
+  color: var(--heading-color);
   font-size: 1.1rem;
 }
 
@@ -113,7 +137,7 @@ section h3 {
   margin-bottom: 15px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
-  color: var(--primary);
+  color: var(--heading-color);
   font-size: 1.1rem;
 }
 
@@ -171,7 +195,7 @@ section h3 {
 
 .activity-card h4 {
   margin-bottom: 8px;
-  color: var(--primary);
+  color: var(--heading-color);
   font-size: 1rem;
   letter-spacing: 0.3px;
   padding-bottom: 6px;
@@ -246,7 +270,7 @@ section h3 {
 }
 
 .participants-list h5 {
-  color: var(--primary);
+  color: var(--heading-color);
   margin-bottom: 5px;
   font-size: 0.8em;
 }
@@ -445,7 +469,7 @@ button {
 
 /* Login modal specific styling */
 #login-modal .modal-content h3 {
-  color: var(--primary);
+  color: var(--heading-color);
   font-size: 1.2rem;
   margin-bottom: 15px;
   text-align: center;
@@ -492,6 +516,11 @@ footer {
   border-radius: 20px 0 0 20px;
   font-size: 0.85rem;
   transition: all 0.3s ease;
+}
+
+input:not([type="hidden"]) {
+  background-color: var(--surface);
+  color: var(--text-primary);
 }
 
 .search-box input:focus {
@@ -614,9 +643,11 @@ footer {
 
 /* User controls in header */
 #user-controls {
-  position: absolute;
-  top: 10px;
-  right: 15px;
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 15px 8px;
 }
 
 #user-status {
